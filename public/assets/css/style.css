@@ -1665,7 +1665,7 @@ body.entered .site-content {
 /* ── Acesso ao portal ──────────────────────────────────────────────────
    Botão "Acessar portal" no canto superior direito (desktop) e no menu
    mobile. Leva para https://portal.logicadistribuicao.com.br/, o Portal
-   RGV, que é outro projeto (repositório Front-End-Froneri-Site) publicado
+   Lógica, que é outro projeto (repositório Front-End-Logica) publicado
    no subdomínio dele. Regras só acrescentadas; nenhuma regra acima foi
    alterada. */
 .header-actions {

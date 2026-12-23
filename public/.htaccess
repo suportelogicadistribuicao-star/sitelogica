@@ -1,7 +1,7 @@
 # Publicado em /www/, a raiz de logicadistribuicao.com.br.
 #
-# A KingHost guarda cada subdomínio numa subpasta daqui (/www/logicargv/ é o
-# Portal RGV; há outras), e o Apache aplica este arquivo a todas elas. Por
+# A KingHost guarda cada subdomínio numa subpasta daqui (/www/portal/ é o
+# Portal Lógica; há outras), e o Apache aplica este arquivo a todas elas. Por
 # isso TUDO aqui é condicionado ao domínio principal: sem a condição, as
 # regras de reescrita devolviam erro 500 nos subdomínios e os cabeçalhos
 # deste site iam junto nas respostas deles (medido em 24/11/2026).
@@ -10,6 +10,17 @@
 # ela não aceita condição por domínio.
 Options -MultiViews -Indexes
 RewriteEngine On
+
+# O portal abria em logicargv.logicadistribuicao.com.br até 23/12/2026.
+# Naquele dia o subdomínio saiu do painel da KingHost, e desde então esse
+# nome cai aqui, na pasta do site. Quem tem o endereço antigo salvo é mandado
+# para o novo, com o mesmo caminho (o navegador mantém o #/rota). 302
+# enquanto a mudança é recente; pode virar 301.
+#
+# É a única regra antes da condição do domínio principal, e por isso leva a
+# condição dela: só vale para o endereço antigo do portal.
+RewriteCond %{HTTP_HOST} ^(www\.)?logicargv\.logicadistribuicao\.com\.br(:[0-9]+)?$ [NC]
+RewriteRule ^(.*)$ https://portal.logicadistribuicao.com.br/$1 [R=302,L]
 
 # Qualquer outro domínio: nenhuma regra de reescrita deste arquivo se aplica.
 RewriteCond %{HTTP_HOST} !^(www\.)?logicadistribuicao\.com\.br(:[0-9]+)?$ [NC]

@@ -16,7 +16,7 @@ Site institucional B2B da **Lógica Distribuição**, empresa de distribuição 
 | **Público-Alvo** | Donos de varejo, compradores de supermercado, food service |
 
 Entre outubro e novembro de 2026 o site foi mantido dentro do repositório
-`Front-End-Froneri-Site`, junto com o Portal RGV, e lá ganhou as imagens em
+`Front-End-Froneri-Site` (hoje `Front-End-Logica`), junto com o portal, e lá ganhou as imagens em
 `.webp`, a animação de abertura e o botão do portal. Em 24/11/2026 os dois
 foram separados e essa versão voltou para cá.
 
@@ -27,7 +27,7 @@ foram separados e essa versão voltou para cá.
 - **Intro animada** — Splash screen com logo e tagline, encerrada automaticamente após 2,6s ou por interação do usuário
 - **História de abertura** — Animação guiada por scroll: as marcas chegam ao celular do vendedor, o pedido é criado, vai para o caminhão e segue a rota até a loja
 - **Navegação responsiva** — Menu fixo no desktop e menu hambúrguer deslizante no mobile
-- **Acesso ao Portal RGV** — Botão "Acessar portal" no cabeçalho e no menu mobile, que abre `https://portal.logicadistribuicao.com.br/` (outro projeto: repositório `Front-End-Froneri-Site`)
+- **Acesso ao Portal Lógica** — Botão "Acessar portal" no cabeçalho e no menu mobile, que abre `https://portal.logicadistribuicao.com.br/` (outro projeto: repositório `Front-End-Logica`)
 - **Grid de marcas** — Exibe as 23 marcas do portfólio com logo e nome
 - **Catálogo interativo** — Ao clicar em uma marca, abre um carrossel com as páginas do catálogo daquela marca (suporte a swipe em dispositivos touch)
 - **Lightbox de imagens** — Clique em qualquer página do catálogo para visualizá-la em tamanho real
@@ -209,14 +209,14 @@ git push origin main:prod
 **Antes do primeiro deploy** (uma vez): em Settings → Environments, criar o
 environment `producao` e, dentro dele, o secret `KINGHOST_FTP_PASSWORD` com a
 senha do usuário FTP `logicadistribuicao` (a mesma que o
-`Front-End-Froneri-Site` usa). Sem o secret o workflow falha no envio.
+`Front-End-Logica` usa). Sem o secret o workflow falha no envio.
 
 ---
 
 ## Hospedagem compartilhada com os subdomínios
 
 A KingHost guarda cada subdomínio numa subpasta de `/www/`
-(`/www/logicargv/` é o Portal RGV; há pastas de outros projetos da empresa).
+(`/www/portal/` é o Portal Lógica; há pastas de outros projetos da empresa).
 Dois cuidados mantêm este site sem interferir neles:
 
 - **Arquivos.** A action de FTP só apaga o que ela mesma publicou (a lista
@@ -232,13 +232,20 @@ Dois cuidados mantêm este site sem interferir neles:
 
 `/portal.html`, o endereço antigo do portal, redireciona para o subdomínio.
 
+O mesmo vale para `logicargv.logicadistribuicao.com.br`, o endereço do
+portal até 23/12/2026. Sem subdomínio próprio na KingHost, esse nome cai em
+`/www/`, e o `.htaccess` manda quem chega por ele para
+`portal.logicadistribuicao.com.br`, com o mesmo caminho. É a única regra de
+reescrita fora da condição do domínio principal, e leva a condição dela.
+
 ### Conferir depois de um deploy que mexeu no `.htaccess`
 
 ```bash
 curl -sI https://www.logicadistribuicao.com.br/                    # 200, com X-Frame-Options
 curl -sI https://www.logicadistribuicao.com.br/portal.html         # 302 para portal...
-curl -sI https://logicargv.logicadistribuicao.com.br/              # 200
-curl -sI https://logicargv.logicadistribuicao.com.br/nao-existe    # não pode ser 500
+curl -sI https://portal.logicadistribuicao.com.br/                 # 200
+curl -sI https://portal.logicadistribuicao.com.br/nao-existe       # não pode ser 500
+curl -sI https://logicargv.logicadistribuicao.com.br/              # 302 para portal...
 ```
 
 Se o site principal responder 500 logo depois de um deploy, a causa é o

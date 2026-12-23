@@ -17,7 +17,7 @@
 #
 # Histórico das tentativas de 2026-11-24, para ninguém repetir:
 #   - SamKirkland/FTP-Deploy-Action: "Client is closed because read ECONNRESET
-#     (data socket)" em 5 s. A mesma action publica o Portal RGV neste
+#     (data socket)" em 5 s. A mesma action publica o Portal Lógica neste
 #     servidor sem erro, então não é rede nem senha. Hipótese (não
 #     confirmada): em pasta sem o arquivo de estado dela, o download desse
 #     arquivo derruba a conexão.
@@ -38,8 +38,8 @@
 #     Esse intermediário vale até 2029-06-23.
 #
 # dist/ vai inteiro para /www/, a pasta pública do domínio principal. Dentro
-# de /www/ a KingHost também guarda uma pasta por subdomínio (/www/logicargv/
-# é o Portal RGV, publicado pelo repositório Front-End-Froneri-Site; há
+# de /www/ a KingHost também guarda uma pasta por subdomínio (/www/portal/
+# é o Portal Lógica, publicado pelo repositório Front-End-Logica; há
 # outras, de outros projetos da empresa). Por isso o envio só grava: manda
 # todos os arquivos do dist/ por cima e nunca apaga nada no servidor.
 #   - NÃO trocar por um envio que sincroniza apagando (mirror --delete,
