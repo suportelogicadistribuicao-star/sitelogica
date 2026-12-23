@@ -27,7 +27,7 @@ foram separados e essa versão voltou para cá.
 - **Intro animada** — Splash screen com logo e tagline, encerrada automaticamente após 2,6s ou por interação do usuário
 - **História de abertura** — Animação guiada por scroll: as marcas chegam ao celular do vendedor, o pedido é criado, vai para o caminhão e segue a rota até a loja
 - **Navegação responsiva** — Menu fixo no desktop e menu hambúrguer deslizante no mobile
-- **Acesso ao Portal RGV** — Botão "Acessar portal" no cabeçalho e no menu mobile, que abre `https://logicargv.logicadistribuicao.com.br/` (outro projeto: repositório `Front-End-Froneri-Site`)
+- **Acesso ao Portal RGV** — Botão "Acessar portal" no cabeçalho e no menu mobile, que abre `https://portal.logicadistribuicao.com.br/` (outro projeto: repositório `Front-End-Froneri-Site`)
 - **Grid de marcas** — Exibe as 23 marcas do portfólio com logo e nome
 - **Catálogo interativo** — Ao clicar em uma marca, abre um carrossel com as páginas do catálogo daquela marca (suporte a swipe em dispositivos touch)
 - **Lightbox de imagens** — Clique em qualquer página do catálogo para visualizá-la em tamanho real
@@ -236,7 +236,7 @@ Dois cuidados mantêm este site sem interferir neles:
 
 ```bash
 curl -sI https://www.logicadistribuicao.com.br/                    # 200, com X-Frame-Options
-curl -sI https://www.logicadistribuicao.com.br/portal.html         # 302 para logicargv...
+curl -sI https://www.logicadistribuicao.com.br/portal.html         # 302 para portal...
 curl -sI https://logicargv.logicadistribuicao.com.br/              # 200
 curl -sI https://logicargv.logicadistribuicao.com.br/nao-existe    # não pode ser 500
 ```

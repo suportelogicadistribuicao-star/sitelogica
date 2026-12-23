@@ -22,7 +22,7 @@ RewriteRule (^|/)\.(?!well-known/) - [F,L]
 # O portal morava em /portal.html até 24/11/2026. Quem tem o link antigo
 # salvo cai no endereço novo (o navegador mantém o #/rota). 302 enquanto a
 # mudança é recente; pode virar 301.
-RewriteRule ^portal\.html$ https://logicargv.logicadistribuicao.com.br/ [R=302,L]
+RewriteRule ^portal\.html$ https://portal.logicadistribuicao.com.br/ [R=302,L]
 
 # HTTP -> HTTPS. Desligado até testar na KingHost: se o TLS terminar num
 # proxy na frente do Apache sem repassar HTTPS/X-Forwarded-Proto, isto entra
